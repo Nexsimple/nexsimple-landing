@@ -11,7 +11,8 @@ export const SmoothScrollProvider = ({ children }: Props) => {
 
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
+    const isMobile = window.innerWidth < 768;
+    if (prefersReduced || isMobile) return;
 
     const lenis = new Lenis({
       duration: 1.1,

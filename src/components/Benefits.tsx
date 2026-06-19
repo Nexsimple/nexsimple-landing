@@ -46,6 +46,8 @@ export const Benefits = () => {
               <img
                 src={danielAlvesImg}
                 alt="Daniel Alves"
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/30 to-transparent pointer-events-none" />

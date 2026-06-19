@@ -20,25 +20,16 @@ export default defineConfig(({ mode }) => ({
     chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {
-        manualChunks: {
-          "react-vendor": ["react", "react-dom", "react-router-dom"],
-          "motion-vendor": ["framer-motion"],
-          "gsap-vendor": ["gsap", "@gsap/react", "lenis"],
-          "ui-radix": [
-            "@radix-ui/react-accordion",
-            "@radix-ui/react-alert-dialog",
-            "@radix-ui/react-dialog",
-            "@radix-ui/react-dropdown-menu",
-            "@radix-ui/react-popover",
-            "@radix-ui/react-select",
-            "@radix-ui/react-tabs",
-            "@radix-ui/react-toast",
-            "@radix-ui/react-tooltip",
-          ],
-          "supabase": ["@supabase/supabase-js", "@tanstack/react-query"],
-          "form": ["react-hook-form", "@hookform/resolvers", "zod"],
-          "icons": ["lucide-react"],
-          "charts": ["recharts"],
+        manualChunks(id) {
+          if (id.includes("@splinetool")) return "spline-vendor";
+          if (id.includes("framer-motion")) return "motion-vendor";
+          if (id.includes("gsap") || id.includes("lenis")) return "gsap-vendor";
+          if (id.includes("react-dom") || id.includes("react-router-dom")) return "react-vendor";
+          if (id.includes("@radix-ui")) return "ui-radix";
+          if (id.includes("@supabase") || id.includes("@tanstack/react-query")) return "supabase";
+          if (id.includes("react-hook-form") || id.includes("@hookform") || id.includes("zod")) return "form";
+          if (id.includes("lucide-react")) return "icons";
+          if (id.includes("recharts")) return "charts";
         },
       },
     },

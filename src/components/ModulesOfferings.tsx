@@ -84,7 +84,7 @@ export const ModulesOfferings = () => {
               <div className="flex items-start justify-between mb-6">
                 {module.image ? (
                   <div className="w-16 h-16">
-                    <img src={module.image} alt={module.title} className="w-full h-full object-contain" />
+                    <img src={module.image} alt={module.title} loading="lazy" decoding="async" className="w-full h-full object-contain" />
                   </div>
                 ) : (
                   <div className="w-16 h-16 rounded-2xl bg-gradient-primary flex items-center justify-center group-hover:shadow-glow transition-all">

@@ -71,7 +71,7 @@ const Auth = () => {
               <Sparkles className="w-7 h-7 text-primary-foreground" />
             </div>
             <div className="flex flex-col">
-              <span className="text-2xl font-bold text-foreground">NexSimple</span>
+              <span className="text-2xl font-bold text-foreground">Nex<span className="text-primary">Core</span></span>
               <span className="text-xs text-muted-foreground">Admin</span>
             </div>
           </div>

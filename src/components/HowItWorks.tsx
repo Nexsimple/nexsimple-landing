@@ -70,7 +70,7 @@ export const HowItWorks = () => {
                   <Card className="p-6 glass glass-highlight border-0 hover:border-primary/50 transition-all hover:shadow-card mt-36">
                     {step.image ? (
                       <div className="w-20 h-20 mb-6 mx-auto">
-                        <img src={step.image} alt={step.title} className="w-full h-full object-contain" />
+                        <img src={step.image} alt={step.title} loading="lazy" decoding="async" className="w-full h-full object-contain" />
                       </div>
                     ) : (
                       <div className="w-16 h-16 rounded-2xl bg-gradient-primary flex items-center justify-center mb-6 mx-auto">
@@ -103,7 +103,7 @@ export const HowItWorks = () => {
                     <div className="flex items-start gap-4">
                       {step.image ? (
                         <div className="w-16 h-16 flex-shrink-0">
-                          <img src={step.image} alt={step.title} className="w-full h-full object-contain" />
+                          <img src={step.image} alt={step.title} loading="lazy" decoding="async" className="w-full h-full object-contain" />
                         </div>
                       ) : (
                         <div className="w-14 h-14 rounded-xl bg-gradient-primary flex items-center justify-center flex-shrink-0">

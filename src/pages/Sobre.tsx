@@ -32,7 +32,7 @@ const Sobre = () => {
     {
       year: "2019",
       title: "Início com ERP",
-      description: "Fundamos a NexSimple focados em sistemas de gestão empresarial tradicionais, atendendo PMEs brasileiras.",
+      description: "Fundamos a NexCore focados em sistemas de gestão empresarial tradicionais, atendendo PMEs brasileiras.",
     },
     {
       year: "2021",
@@ -71,7 +71,7 @@ const Sobre = () => {
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
               Sobre a{" "}
               <span className="bg-gradient-primary bg-clip-text text-transparent">
-                NexSimple
+                NexCore
               </span>
             </h1>
             <p className="text-xl text-muted-foreground mb-8">

@@ -5,8 +5,9 @@ import { gsap } from "@/lib/animations/gsap";
 import { scrollToId } from "@/lib/animations/scroll";
 import { TextSplit } from "@/components/motion/TextSplit";
 import { MagneticButton } from "@/components/motion/MagneticButton";
+import { NeuralFallback } from "@/components/motion/NeuralFallback";
 import { EASE } from "@/lib/animations/easings";
-import { Send, Sparkles, MessageSquare, ArrowDown } from "lucide-react";
+import { Send, Sparkles, MessageSquare } from "lucide-react";
 import { SplineScene } from "@/components/ui/splite";
 import { Spotlight } from "@/components/ui/spotlight";
 
@@ -17,8 +18,17 @@ export const Hero = () => {
   const [inputValue, setInputValue] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
   const [aiResponse, setAiResponse] = useState("");
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [loadSpline, setLoadSpline] = useState(false);
+  const [isHighEnd, setIsHighEnd] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const cores = navigator.hardwareConcurrency ?? 4;
+    const mem = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 4;
+    const mobile = window.innerWidth < 768;
+    setIsMobile(mobile);
+    setIsHighEnd(!mobile && cores >= 4 && mem >= 4);
+  }, []);
 
   const handlePromptSubmit = (promptText: string) => {
     if (!promptText.trim()) return;
@@ -38,14 +48,14 @@ export const Hero = () => {
     }, 1500);
   };
 
-  // Lazy-load Spline quando seção fica visível (otimização para PCs fracos)
+  // Lazy-load Spline — only on high-end devices without reduced motion
   useEffect(() => {
     const container = splineContainerRef.current;
-    if (!container) return;
+    if (!container || !isHighEnd || reduce) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && !loadSpline && !reduce) {
+        if (entry.isIntersecting && !loadSpline) {
           setLoadSpline(true);
           observer.disconnect();
         }
@@ -55,21 +65,18 @@ export const Hero = () => {
 
     observer.observe(container);
     return () => observer.disconnect();
-  }, [loadSpline, reduce]);
+  }, [loadSpline, reduce, isHighEnd]);
 
-  // Mouse tracking para Spline (seguir robô)
+  // Mouse tracking — only when Spline is active
   useEffect(() => {
     const container = splineContainerRef.current;
-    if (!container || !loadSpline) return;
+    if (!container || !loadSpline || !isHighEnd) return;
 
     const handleMouseMove = (e: MouseEvent) => {
       const rect = container.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
 
-      setMousePos({ x, y });
-
-      // Enviar evento customizado para Spline
       const event = new CustomEvent("spline-mouse-move", {
         detail: {
           x: (x / rect.width) * 100,
@@ -83,7 +90,7 @@ export const Hero = () => {
 
     container.addEventListener("mousemove", handleMouseMove);
     return () => container.removeEventListener("mousemove", handleMouseMove);
-  }, [loadSpline]);
+  }, [loadSpline, isHighEnd]);
 
   useGSAP(() => {
     if (!sectionRef.current || reduce) return;
@@ -142,7 +149,7 @@ export const Hero = () => {
         />
       </div>
 
-      {/* Gold Spotlight + Interactive 3D Robot Scene */}
+      {/* Gold Spotlight + Interactive 3D Robot Scene (desktop only) */}
       <Spotlight
         className="-top-40 left-0 md:left-60 md:-top-20"
         fill="hsl(38 33% 70%)"
@@ -153,17 +160,15 @@ export const Hero = () => {
         className="absolute inset-0 z-[1] hidden md:block opacity-[0.55] mix-blend-screen will-change-transform"
       >
         <div className="absolute inset-y-0 right-0 w-[60%] h-full cursor-move bg-gradient-to-l from-primary/5 to-transparent">
-          {loadSpline && !reduce ? (
+          {loadSpline && isHighEnd && !reduce ? (
             <SplineScene
               scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
               className="w-full h-full"
               mouseTracking={true}
             />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center text-muted-foreground/40">
-              <Sparkles className="w-8 h-8 opacity-30" />
-            </div>
-          )}
+          ) : !reduce ? (
+            <NeuralFallback count={80} className="opacity-80" />
+          ) : null}
         </div>
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/70 to-transparent pointer-events-none" />
       </div>
@@ -174,6 +179,16 @@ export const Hero = () => {
         className="absolute inset-0 z-[11] hidden md:block pointer-events-auto cursor-move"
         style={{ background: "transparent" }}
       />
+
+      {/* Mobile neural canvas — lightweight visual for small screens */}
+      {isMobile && !reduce && (
+        <div
+          aria-hidden
+          className="absolute inset-0 z-[1] block md:hidden opacity-40 mix-blend-screen"
+        >
+          <NeuralFallback count={35} />
+        </div>
+      )}
 
       <div className="container mx-auto px-6 relative z-10 max-w-4xl">
         <div className="hero-content-wrap flex flex-col items-center text-center">
@@ -187,7 +202,7 @@ export const Hero = () => {
           >
             <span className="section-label inline-flex items-center gap-2 border border-primary/20 px-4 py-2 rounded-sm bg-background/60 backdrop-blur-md hover:border-primary/50 transition-all duration-300">
               <Sparkles className="w-3.5 h-3.5 text-primary animate-pulse" />
-              NexSimple · Engenharia de IA Aplicada
+              NexCore · Engenharia de IA Aplicada
             </span>
           </motion.div>
 

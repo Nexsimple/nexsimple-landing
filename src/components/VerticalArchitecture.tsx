@@ -127,7 +127,7 @@ export const VerticalArchitecture = () => {
       title: "Dev-Agent (AI Developer)",
       role: "Automação e Deploy de Microserviços",
       icon: Cpu,
-      description: "Cria webhooks, monitora a infraestrutura do ecossistema NexSimple e executa correções autônomas em scripts de integração.",
+      description: "Cria webhooks, monitora a infraestrutura do ecossistema NexCore e executa correções autônomas em scripts de integração.",
       tech: ["Integrar sistemas", "Criar webhooks", "Corrigir bugs", "Monitorar servidores"],
       output: "git commit -m \"fix: webhook payload validation error\" -> pipeline success. Deploy concluído.",
     },
@@ -180,7 +180,7 @@ export const VerticalArchitecture = () => {
           <div className="inline-flex items-center gap-2 border border-primary/20 bg-background/60 px-3.5 py-1.5 rounded-sm mb-6 backdrop-blur-md">
             <Cpu className="w-4 h-4 text-primary animate-pulse" />
             <span className="text-[10px] uppercase tracking-[0.25em] text-primary/80 font-bold">
-              Ecossistema NexSimple
+              Ecossistema NexCore
             </span>
           </div>
           <h2 className="font-serif text-4xl sm:text-6xl text-foreground mb-6 leading-tight tracking-tight">
